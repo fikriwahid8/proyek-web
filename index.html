@@ -1,42 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title>Halaman Pertama</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio fikriwahid8</title>
   <style>
-    body { font-family: sans-serif; background: #111; color: #fff; text-align: center; padding: 40px; }
-    h1 { color: #4ade80; }
-    button { padding: 10px 20px; font-size: 16px; margin: 5px; }
-    #angka { font-size: 48px; margin: 20px; }
+    * { box-sizing: border-box; }
+    body { font-family: sans-serif; background: #111; color: #fff; margin: 0; padding: 20px; line-height: 1.5; }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    h1 { color: #4ade80; margin-bottom: 4px; }
+    h2 { color: #4ade80; margin-top: 32px; }
+    .sub { color: #aaa; margin-top: 0; }
+    .tag { display: inline-block; background: #222; padding: 6px 12px; margin: 4px 4px 0 0; border-radius: 16px; font-size: 14px; }
+    .kartu { display: block; background: #1c1c1c; border: 1px solid #333; border-radius: 10px; padding: 14px; margin: 12px 0; color: #fff; text-decoration: none; }
+    .kartu b { color: #4ade80; }
+    .kartu span { color: #aaa; font-size: 14px; }
+    a.link { color: #4ade80; }
+    footer { margin-top: 40px; color: #777; font-size: 13px; text-align: center; }
   </style>
 </head>
 <body>
-  <h1>Halo, dunia!</h1>
-  <p>Ini halaman web pertama gue.</p>
-  <div id="angka">0</div>
-  <button onclick="tambah()">Tambah</button>
-  <button onclick="kurang()">Kurang</button>
-  <button onclick="reset()">Reset</button>
-  <script>
-    let hitung = 0;
-    function tampil() {
-      const el = document.getElementById("angka");
-      el.textContent = hitung;
-      el.style.color = hitung > 10 ? "red" : "white";
-    }
-    function tambah() {
-      hitung = hitung + 1;
-      tampil();
-    }
-    function kurang() {
-      if (hitung > 0) {
-        hitung = hitung - 1;
-      }
-      tampil();
-    }
-    function reset() {
-      hitung = 0;
-      tampil();
-    }
-  </script>
+  <div class="wrap">
+    <h1>fikriwahid8</h1>
+    <p class="sub">Belajar Web Development dan Cyber Security</p>
+
+    <h2>Tentang saya</h2>
+    <p>Lulusan SMK Teknik Komputer dan Jaringan yang sedang belajar membangun website dan memahami keamanan siber. Semua proyek di sini dikerjakan dari HP.</p>
+
+    <h2>Yang sedang dipelajari</h2>
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+    <span class="tag">Git &amp; GitHub</span>
+    <span class="tag">Linux</span>
+    <span class="tag">TryHackMe</span>
+
+    <h2>Proyek</h2>
+    <a class="kartu" href="counter.html">
+      <b>Counter</b><br>
+      <span>Tombol tambah, kurang, dan reset dengan JavaScript.</span>
+    </a>
+    <a class="kartu" href="todo.html">
+      <b>To-Do List</b><br>
+      <span>Daftar tugas yang tersimpan di browser (localStorage).</span>
+    </a>
+
+    <h2>Kontak</h2>
+    <p><a class="link" href="https://github.com/fikriwahid8">GitHub: fikriwahid8</a></p>
+
+    <footer>Dibuat dengan HTML, CSS, dan JavaScript</footer>
+  </div>
 </body>
 </html>
