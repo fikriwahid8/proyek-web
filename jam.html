@@ -9,6 +9,8 @@
     .waktu { font-size: 48px; margin: 10px 0; }
     #tanggal { color: #aaa; }
     button { padding: 10px 16px; font-size: 16px; margin: 4px; }
+    ul { list-style: none; padding: 0; }
+    li { background: #222; margin: 6px 0; padding: 8px; border-radius: 6px; }
     a { color: #4ade80; }
   </style>
 </head>
@@ -21,7 +23,9 @@
   <div id="sw" class="waktu">00:00:00</div>
   <button onclick="mulai()">Mulai</button>
   <button onclick="berhenti()">Berhenti</button>
+  <button onclick="catat()">Catat</button>
   <button onclick="ulang()">Reset</button>
+  <ul id="catatan"></ul>
 
   <p><a href="index.html">Kembali ke portofolio</a></p>
 
@@ -40,12 +44,25 @@
 
     let detik = 0;
     let timer = null;
+    let daftarCatatan = [];
 
+    function formatWaktu(total) {
+      const j = Math.floor(total / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      return dua(j) + ":" + dua(m) + ":" + dua(s);
+    }
     function tampilSw() {
-      const j = Math.floor(detik / 3600);
-      const m = Math.floor((detik % 3600) / 60);
-      const s = detik % 60;
-      document.getElementById("sw").textContent = dua(j) + ":" + dua(m) + ":" + dua(s);
+      document.getElementById("sw").textContent = formatWaktu(detik);
+    }
+    function tampilCatatan() {
+      const ul = document.getElementById("catatan");
+      ul.innerHTML = "";
+      for (let i = 0; i < daftarCatatan.length; i++) {
+        const li = document.createElement("li");
+        li.textContent = (i + 1) + ". " + daftarCatatan[i];
+        ul.appendChild(li);
+      }
     }
     function mulai() {
       if (timer !== null) { return; }
@@ -55,10 +72,16 @@
       clearInterval(timer);
       timer = null;
     }
+    function catat() {
+      daftarCatatan.push(formatWaktu(detik));
+      tampilCatatan();
+    }
     function ulang() {
       berhenti();
       detik = 0;
+      daftarCatatan = [];
       tampilSw();
+      tampilCatatan();
     }
   </script>
 </body>
