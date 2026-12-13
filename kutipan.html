@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kutipan Acak</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #fff; padding: 20px; max-width: 480px; margin: 0 auto; text-align: center; }
+    h1 { color: #4ade80; }
+    #kutipan { font-size: 22px; margin: 24px 0 8px; }
+    #penulis { color: #aaa; }
+    button { padding: 10px 16px; font-size: 16px; margin-top: 20px; }
+    a { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <h1>Kutipan Acak</h1>
+  <div id="kutipan">Tekan tombol di bawah</div>
+  <div id="penulis"></div>
+  <button onclick="ambilKutipan()">Kutipan baru</button>
+  <p><a href="index.html">Kembali ke portofolio</a></p>
+  <script>
+    async function ambilKutipan() {
+      const kutipan = document.getElementById("kutipan");
+      const penulis = document.getElementById("penulis");
+      kutipan.textContent = "Memuat...";
+      penulis.textContent = "";
+      try {
+        const respons = await fetch("https://dummyjson.com/quotes/random");
+        const data = await respons.json();
+        kutipan.textContent = "\u201C" + data.quote + "\u201D";
+        penulis.textContent = "- " + data.author;
+      } catch (error) {
+        kutipan.textContent = "Gagal mengambil data. Cek koneksi internet.";
+      }
+    }
+  </script>
+</body>
+</html>
