@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Pengguna</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #fff; padding: 20px; max-width: 480px; margin: 0 auto; }
+    h1 { color: #4ade80; text-align: center; }
+    input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+    .kartu { background: #222; border-radius: 8px; padding: 12px; margin: 10px 0; }
+    .kartu b { color: #4ade80; }
+    .kartu span { color: #aaa; font-size: 14px; }
+    a { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <h1>Daftar Pengguna</h1>
+  <input id="cari" placeholder="Cari nama...">
+  <div id="status"></div>
+  <div id="daftar"></div>
+  <p style="text-align:center"><a href="index.html">Kembali ke portofolio</a></p>
+  <script>
+    let semua = [];
+
+    function tampil(data) {
+      const daftar = document.getElementById("daftar");
+      daftar.innerHTML = "";
+      for (let i = 0; i < data.length; i++) {
+        const kartu = document.createElement("div");
+        kartu.className = "kartu";
+        const nama = document.createElement("b");
+        nama.textContent = data[i].name;
+        const info = document.createElement("span");
+        info.textContent = data[i].email + " | " + data[i].address.city;
+        kartu.appendChild(nama);
+        kartu.appendChild(document.createElement("br"));
+        kartu.appendChild(info);
+        daftar.appendChild(kartu);
+      }
+      document.getElementById("status").textContent = data.length + " pengguna ditemukan";
+    }
+
+    async function muatData() {
+      document.getElementById("status").textContent = "Memuat...";
+      try {
+        const respons = await fetch("https://jsonplaceholder.typicode.com/users");
+        semua = await respons.json();
+        tampil(semua);
+      } catch (error) {
+        document.getElementById("status").textContent = "Gagal mengambil data. Cek koneksi internet.";
+      }
+    }
+
+    document.getElementById("cari").addEventListener("input", function (e) {
+      const kata = e.target.value.toLowerCase();
+      const hasil = semua.filter(function (u) {
+        return u.name.toLowerCase().includes(kata);
+      });
+      tampil(hasil);
+    });
+
+    muatData();
+  </script>
+</body>
+</html>
