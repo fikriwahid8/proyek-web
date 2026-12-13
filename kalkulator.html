@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #fff; padding: 20px; max-width: 480px; margin: 0 auto; text-align: center; }
+    h1 { color: #4ade80; }
+    input, select, button { padding: 10px; font-size: 18px; margin: 6px; }
+    input { width: 35%; }
+    #hasil { font-size: 36px; margin-top: 20px; color: #4ade80; }
+    a { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <h1>Kalkulator</h1>
+  <input id="a" type="number" placeholder="Angka 1">
+  <select id="op">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">×</option>
+    <option value="/">÷</option>
+  </select>
+  <input id="b" type="number" placeholder="Angka 2">
+  <br>
+  <button onclick="hitung()">Hitung</button>
+  <div id="hasil">-</div>
+  <p><a href="index.html">Kembali ke portofolio</a></p>
+  <script>
+    function hitung() {
+      const a = parseFloat(document.getElementById("a").value);
+      const b = parseFloat(document.getElementById("b").value);
+      const op = document.getElementById("op").value;
+      const hasil = document.getElementById("hasil");
+      if (isNaN(a) || isNaN(b)) {
+        hasil.textContent = "Isi kedua angka dulu";
+        return;
+      }
+      let jawab;
+      if (op === "+") { jawab = a + b; }
+      else if (op === "-") { jawab = a - b; }
+      else if (op === "*") { jawab = a * b; }
+      else {
+        if (b === 0) {
+          hasil.textContent = "Tidak bisa dibagi nol";
+          return;
+        }
+        jawab = a / b;
+      }
+      hasil.textContent = jawab;
+    }
+  </script>
+</body>
+</html>
