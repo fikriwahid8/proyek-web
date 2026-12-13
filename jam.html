@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jam dan Stopwatch</title>
+  <style>
+    body { font-family: sans-serif; background: #111; color: #fff; padding: 20px; max-width: 480px; margin: 0 auto; text-align: center; }
+    h1, h2 { color: #4ade80; }
+    .waktu { font-size: 48px; margin: 10px 0; }
+    #tanggal { color: #aaa; }
+    button { padding: 10px 16px; font-size: 16px; margin: 4px; }
+    a { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <h1>Jam Digital</h1>
+  <div id="jam" class="waktu">00:00:00</div>
+  <div id="tanggal"></div>
+
+  <h2>Stopwatch</h2>
+  <div id="sw" class="waktu">00:00:00</div>
+  <button onclick="mulai()">Mulai</button>
+  <button onclick="berhenti()">Berhenti</button>
+  <button onclick="ulang()">Reset</button>
+
+  <p><a href="index.html">Kembali ke portofolio</a></p>
+
+  <script>
+    function dua(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function updateJam() {
+      const skrg = new Date();
+      document.getElementById("jam").textContent =
+        dua(skrg.getHours()) + ":" + dua(skrg.getMinutes()) + ":" + dua(skrg.getSeconds());
+      document.getElementById("tanggal").textContent =
+        skrg.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+    updateJam();
+    setInterval(updateJam, 1000);
+
+    let detik = 0;
+    let timer = null;
+
+    function tampilSw() {
+      const j = Math.floor(detik / 3600);
+      const m = Math.floor((detik % 3600) / 60);
+      const s = detik % 60;
+      document.getElementById("sw").textContent = dua(j) + ":" + dua(m) + ":" + dua(s);
+    }
+    function mulai() {
+      if (timer !== null) { return; }
+      timer = setInterval(function () { detik = detik + 1; tampilSw(); }, 1000);
+    }
+    function berhenti() {
+      clearInterval(timer);
+      timer = null;
+    }
+    function ulang() {
+      berhenti();
+      detik = 0;
+      tampilSw();
+    }
+  </script>
+</body>
+</html>
